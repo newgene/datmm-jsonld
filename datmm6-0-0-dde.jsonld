@@ -1,0 +1,662 @@
+{
+  "@context": {
+    "datmm": "http://id.nlm.nih.gov/datmm/",
+    "owl": "http://www.w3.org/2002/07/owl#",
+    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "schema": "http://schema.org/",
+    "xsd": "http://www.w3.org/2001/XMLSchema#"
+  },
+  "@graph": [
+    {
+      "@id": "datmm:Dataset",
+      "@type": "rdfs:Class",
+      "rdfs:label": "Dataset",
+      "rdfs:comment": "A discrete collection of data gathered for use in research",
+      "owl:equivalentClass": {
+        "@id": "http://id.nlm.nih.gov/datmm/Dataset"
+      }
+    },
+    {
+      "@id": "datmm:Agent",
+      "@type": "rdfs:Class",
+      "rdfs:label": "Agent",
+      "rdfs:comment": "An agent (eg. person, group, software or physical artifact); Things that do stuff",
+      "owl:equivalentClass": {
+        "@id": "http://xmlns.com/foaf/0.1/Agent"
+      }
+    },
+    {
+      "@id": "datmm:Concept",
+      "@type": "rdfs:Class",
+      "rdfs:label": "Concept",
+      "rdfs:comment": "An idea or notion; a unit of thought",
+      "owl:equivalentClass": {
+        "@id": "http://www.w3.org/2004/02/skos/core#Concept"
+      }
+    },
+    {
+      "@id": "datmm:Grant",
+      "@type": "rdfs:Class",
+      "rdfs:label": "Grant",
+      "rdfs:comment": "A grant, typically financial or otherwise quantifiable, of resources.",
+      "owl:equivalentClass": {
+        "@id": "http://schema.org/Grant"
+      },
+      "rdfs:subClassOf": {
+        "@id": "http://schema.org/Intangible"
+      }
+    },
+    {
+      "@id": "datmm:Contribution",
+      "@type": "rdfs:Class",
+      "rdfs:label": "Contribution",
+      "rdfs:comment": "Agent and role with respect to the resource being described",
+      "owl:equivalentClass": {
+        "@id": "http://id.loc.gov/ontologies/bibframe/Contribution"
+      }
+    },
+    {
+      "@id": "datmm:Collection",
+      "@type": "rdfs:Class",
+      "rdfs:label": "Collection",
+      "rdfs:comment": "An aggregation of resources",
+      "owl:equivalentClass": {
+        "@id": "http://purl.org/dc/dcmitype/Collection"
+      }
+    },
+    {
+      "@id": "datmm:Repository",
+      "@type": "rdfs:Class",
+      "rdfs:label": "Repository",
+      "rdfs:comment": "A network storage resource from which datasets are accessible",
+      "owl:equivalentClass": {
+        "@id": "http://id.nlm.nih.gov/datmm/Repository"
+      }
+    },
+    {
+      "@id": "datmm:Documentation",
+      "@type": "rdfs:Class",
+      "rdfs:label": "Documentation",
+      "rdfs:comment": "Contextual documentation about the Dataset, e.g., articles, research study, grant application, clinical trial, research instruments (CDEs), et al.",
+      "owl:equivalentClass": {
+        "@id": "http://id.nlm.nih.gov/datmm/Documentation"
+      }
+    },
+    {
+      "@id": "datmm:dctIdentifier",
+      "@type": "rdf:Property",
+      "rdfs:label": "dctIdentifier",
+      "rdfs:comment": "An unambiguous reference to the resource within a given context.",
+      "schema:domainIncludes": [
+        {
+          "@id": "datmm:Agent"
+        },
+        {
+          "@id": "datmm:Concept"
+        },
+        {
+          "@id": "datmm:Documentation"
+        },
+        {
+          "@id": "datmm:Repository"
+        },
+        {
+          "@id": "datmm:Collection"
+        },
+        {
+          "@id": "datmm:Dataset"
+        }
+      ],
+      "schema:rangeIncludes": {
+        "@id": "schema:Text"
+      },
+      "owl:equivalentProperty": {
+        "@id": "http://purl.org/dc/terms/identifier"
+      }
+    },
+    {
+      "@id": "datmm:description",
+      "@type": "rdf:Property",
+      "rdfs:label": "description",
+      "rdfs:comment": "An account of the resource.",
+      "schema:domainIncludes": [
+        {
+          "@id": "datmm:Dataset"
+        },
+        {
+          "@id": "datmm:Collection"
+        }
+      ],
+      "schema:rangeIncludes": {
+        "@id": "schema:Text"
+      },
+      "owl:equivalentProperty": {
+        "@id": "http://purl.org/dc/terms/description"
+      }
+    },
+    {
+      "@id": "datmm:schemaName",
+      "@type": "rdf:Property",
+      "rdfs:label": "schemaName",
+      "rdfs:comment": "The name of the item.",
+      "schema:domainIncludes": {
+        "@id": "datmm:Grant"
+      },
+      "schema:rangeIncludes": {
+        "@id": "schema:Text"
+      },
+      "owl:equivalentProperty": {
+        "@id": "http://schema.org/name"
+      }
+    },
+    {
+      "@id": "datmm:title",
+      "@type": "rdf:Property",
+      "rdfs:label": "title",
+      "rdfs:comment": "A name given to the resource.",
+      "schema:domainIncludes": [
+        {
+          "@id": "datmm:Dataset"
+        },
+        {
+          "@id": "datmm:Documentation"
+        },
+        {
+          "@id": "datmm:Repository"
+        },
+        {
+          "@id": "datmm:Collection"
+        }
+      ],
+      "schema:rangeIncludes": {
+        "@id": "schema:Text"
+      },
+      "owl:equivalentProperty": {
+        "@id": "http://purl.org/dc/terms/title"
+      }
+    },
+    {
+      "@id": "datmm:schemaIdentifier",
+      "@type": "rdf:Property",
+      "rdfs:label": "schemaIdentifier",
+      "rdfs:comment": "The identifier property represents any kind of identifier for any kind of Thing, such as ISBNs, GTIN codes, UUIDs etc. ",
+      "schema:domainIncludes": {
+        "@id": "datmm:Grant"
+      },
+      "schema:rangeIncludes": {
+        "@id": "schema:Text"
+      },
+      "owl:equivalentProperty": {
+        "@id": "http://schema.org/identifier"
+      }
+    },
+    {
+      "@id": "datmm:type",
+      "@type": "rdf:Property",
+      "rdfs:label": "type",
+      "rdfs:comment": "The nature or genre of the resource.",
+      "schema:domainIncludes": {
+        "@id": "datmm:Documentation"
+      },
+      "schema:rangeIncludes": {
+        "@id": "schema:Text"
+      },
+      "owl:equivalentProperty": {
+        "@id": "http://purl.org/dc/terms/type"
+      }
+    },
+    {
+      "@id": "datmm:language",
+      "@type": "rdf:Property",
+      "rdfs:label": "language",
+      "rdfs:comment": "A language of the resource.",
+      "schema:domainIncludes": {
+        "@id": "datmm:Dataset"
+      },
+      "schema:rangeIncludes": {
+        "@id": "schema:Text"
+      },
+      "owl:equivalentProperty": {
+        "@id": "http://purl.org/dc/terms/language"
+      }
+    },
+    {
+      "@id": "datmm:homepage",
+      "@type": "rdf:Property",
+      "rdfs:label": "homepage",
+      "rdfs:comment": "A homepage for some thing.",
+      "schema:domainIncludes": [
+        {
+          "@id": "datmm:Documentation"
+        },
+        {
+          "@id": "datmm:Repository"
+        },
+        {
+          "@id": "datmm:Collection"
+        },
+        {
+          "@id": "datmm:Dataset"
+        }
+      ],
+      "schema:rangeIncludes": {
+        "@id": "schema:URL"
+      },
+      "owl:equivalentProperty": {
+        "@id": "http://xmlns.com/foaf/0.1/homepage"
+      }
+    },
+    {
+      "@id": "datmm:label",
+      "@type": "rdf:Property",
+      "rdfs:label": "label",
+      "rdfs:comment": "A human-readable name for the subject.",
+      "schema:domainIncludes": {
+        "@id": "datmm:Concept"
+      },
+      "schema:rangeIncludes": {
+        "@id": "schema:Text"
+      },
+      "owl:equivalentProperty": {
+        "@id": "http://www.w3.org/2000/01/rdf-schema#label"
+      }
+    },
+    {
+      "@id": "datmm:issued",
+      "@type": "rdf:Property",
+      "rdfs:label": "issued",
+      "rdfs:comment": "Date of formal issuance of the resource.",
+      "schema:domainIncludes": [
+        {
+          "@id": "datmm:Collection"
+        },
+        {
+          "@id": "datmm:Dataset"
+        }
+      ],
+      "schema:rangeIncludes": {
+        "@id": "schema:Date"
+      },
+      "owl:equivalentProperty": {
+        "@id": "http://purl.org/dc/terms/issued"
+      }
+    },
+    {
+      "@id": "datmm:alternative",
+      "@type": "rdf:Property",
+      "rdfs:label": "alternative",
+      "rdfs:comment": "An alternative name for the resource.",
+      "schema:domainIncludes": [
+        {
+          "@id": "datmm:Repository"
+        },
+        {
+          "@id": "datmm:Dataset"
+        }
+      ],
+      "schema:rangeIncludes": {
+        "@id": "schema:Text"
+      },
+      "owl:equivalentProperty": {
+        "@id": "http://purl.org/dc/terms/alternative"
+      }
+    },
+    {
+      "@id": "datmm:foafName",
+      "@type": "rdf:Property",
+      "rdfs:label": "foafName",
+      "rdfs:comment": "The foaf:name of something is a simple textual string.",
+      "schema:domainIncludes": {
+        "@id": "datmm:Agent"
+      },
+      "schema:rangeIncludes": {
+        "@id": "schema:Text"
+      },
+      "owl:equivalentProperty": {
+        "@id": "http://xmlns.com/foaf/0.1/name"
+      }
+    },
+    {
+      "@id": "datmm:role",
+      "@type": "rdf:Property",
+      "rdfs:label": "role",
+      "rdfs:comment": "Function provided by a contributor, e.g., author, illustrator, etc.",
+      "schema:domainIncludes": {
+        "@id": "datmm:Contribution"
+      },
+      "schema:rangeIncludes": {
+        "@id": "schema:Text"
+      },
+      "owl:equivalentProperty": {
+        "@id": "http://id.loc.gov/ontologies/bibframe/role"
+      }
+    },
+    {
+      "@id": "datmm:bibliographicCitation",
+      "@type": "rdf:Property",
+      "rdfs:label": "bibliographicCitation",
+      "rdfs:comment": "A bibliographic reference for the resource.",
+      "schema:domainIncludes": {
+        "@id": "datmm:Documentation"
+      },
+      "schema:rangeIncludes": {
+        "@id": "schema:Text"
+      },
+      "owl:equivalentProperty": {
+        "@id": "http://purl.org/dc/terms/bibliographicCitation"
+      }
+    },
+    {
+      "@id": "datmm:rights",
+      "@type": "rdf:Property",
+      "rdfs:label": "rights",
+      "rdfs:comment": "Information about rights held in and over the resource.",
+      "schema:domainIncludes": {
+        "@id": "datmm:Dataset"
+      },
+      "schema:rangeIncludes": {
+        "@id": "schema:Text"
+      },
+      "owl:equivalentProperty": {
+        "@id": "http://purl.org/dc/terms/rights"
+      }
+    },
+    {
+      "@id": "datmm:inScheme",
+      "@type": "rdf:Property",
+      "rdfs:label": "inScheme",
+      "rdfs:comment": "is in scheme",
+      "schema:domainIncludes": {
+        "@id": "datmm:Concept"
+      },
+      "schema:rangeIncludes": {
+        "@id": "schema:Text"
+      },
+      "owl:equivalentProperty": {
+        "@id": "http://www.w3.org/2004/02/skos/core#inScheme"
+      }
+    },
+    {
+      "@id": "datmm:url",
+      "@type": "rdf:Property",
+      "rdfs:label": "url",
+      "rdfs:comment": "URL of the item.",
+      "schema:domainIncludes": {
+        "@id": "datmm:Grant"
+      },
+      "schema:rangeIncludes": {
+        "@id": "schema:URL"
+      },
+      "owl:equivalentProperty": {
+        "@id": "http://schema.org/url"
+      }
+    },
+    {
+      "@id": "datmm:source",
+      "@type": "rdf:Property",
+      "rdfs:label": "source",
+      "rdfs:comment": "A related resource from which the described resource is derived.",
+      "schema:domainIncludes": {
+        "@id": "datmm:Concept"
+      },
+      "schema:rangeIncludes": {
+        "@id": "schema:Text"
+      },
+      "owl:equivalentProperty": {
+        "@id": "http://purl.org/dc/terms/source"
+      }
+    },
+    {
+      "@id": "datmm:status",
+      "@type": "rdf:Property",
+      "rdfs:label": "status",
+      "rdfs:comment": "The status of the Asset in the context of a particular workflow process.",
+      "schema:domainIncludes": [
+        {
+          "@id": "datmm:Dataset"
+        },
+        {
+          "@id": "datmm:Collection"
+        }
+      ],
+      "schema:rangeIncludes": {
+        "@id": "schema:Text"
+      },
+      "owl:equivalentProperty": {
+        "@id": "http://www.w3.org/ns/adms#status"
+      }
+    },
+    {
+      "@id": "datmm:memberOf",
+      "@type": "rdf:Property",
+      "rdfs:label": "memberOf",
+      "rdfs:comment": "Indicates that an agent (person or other organization) is a member of the Organization with no indication of the nature of that membership or the role played.",
+      "schema:domainIncludes": {
+        "@id": "datmm:Agent"
+      },
+      "schema:rangeIncludes": {
+        "@id": "schema:Text"
+      },
+      "owl:equivalentProperty": {
+        "@id": "https://www.w3.org/TR/vocab-org/#org:memberOf"
+      }
+    },
+    {
+      "@id": "datmm:relation",
+      "@type": "rdf:Property",
+      "rdfs:label": "relation",
+      "rdfs:comment": "A related resource.",
+      "schema:domainIncludes": {
+        "@id": "datmm:Dataset"
+      },
+      "schema:rangeIncludes": {
+        "@id": "datmm:Dataset"
+      },
+      "owl:equivalentProperty": {
+        "@id": "http://purl.org/dc/terms/relation"
+      }
+    },
+    {
+      "@id": "datmm:isVersionOf",
+      "@type": "rdf:Property",
+      "rdfs:label": "isVersionOf",
+      "rdfs:comment": "A related resource of which the described resource is a version, edition, or adaptation.",
+      "schema:domainIncludes": [
+        {
+          "@id": "datmm:Collection"
+        },
+        {
+          "@id": "datmm:Dataset"
+        }
+      ],
+      "schema:rangeIncludes": [
+        {
+          "@id": "datmm:Collection"
+        },
+        {
+          "@id": "datmm:Dataset"
+        }
+      ],
+      "owl:equivalentProperty": {
+        "@id": "http://purl.org/dc/terms/isVersionOf"
+      }
+    },
+    {
+      "@id": "datmm:agent",
+      "@type": "rdf:Property",
+      "rdfs:label": "agent",
+      "rdfs:comment": "Entity associated with a resource or element of description, such as the name of the entity responsible for the content or of the publication, printing, distribution, issue, release or production of a resource.",
+      "schema:domainIncludes": {
+        "@id": "datmm:Contribution"
+      },
+      "schema:rangeIncludes": {
+        "@id": "datmm:Agent"
+      },
+      "owl:equivalentProperty": {
+        "@id": "http://id.loc.gov/ontologies/bibframe/agent"
+      }
+    },
+    {
+      "@id": "datmm:contribution",
+      "@type": "rdf:Property",
+      "rdfs:label": "contribution",
+      "rdfs:comment": "Agent and its role in relation to the resource.",
+      "schema:domainIncludes": [
+        {
+          "@id": "datmm:Dataset"
+        },
+        {
+          "@id": "datmm:Collection"
+        }
+      ],
+      "schema:rangeIncludes": {
+        "@id": "datmm:Contribution"
+      },
+      "owl:equivalentProperty": {
+        "@id": "http://id.loc.gov/ontologies/bibframe/contribution"
+      }
+    },
+    {
+      "@id": "datmm:isPartOf",
+      "@type": "rdf:Property",
+      "rdfs:label": "isPartOf",
+      "rdfs:comment": "A related resource in which the described resource is physically or logically included.",
+      "schema:domainIncludes": [
+        {
+          "@id": "datmm:Collection"
+        },
+        {
+          "@id": "datmm:Dataset"
+        }
+      ],
+      "schema:rangeIncludes": [
+        {
+          "@id": "datmm:Repository"
+        },
+        {
+          "@id": "datmm:Collection"
+        },
+        {
+          "@id": "datmm:Dataset"
+        }
+      ],
+      "owl:equivalentProperty": {
+        "@id": "http://purl.org/dc/terms/isPartOf"
+      }
+    },
+    {
+      "@id": "datmm:funder",
+      "@type": "rdf:Property",
+      "rdfs:label": "funder",
+      "rdfs:comment": "A person or organization that supports (sponsors) something through some kind of financial contribution.",
+      "schema:domainIncludes": {
+        "@id": "datmm:Grant"
+      },
+      "schema:rangeIncludes": {
+        "@id": "datmm:Contribution"
+      },
+      "owl:equivalentProperty": {
+        "@id": "http://schema.org/funder"
+      }
+    },
+    {
+      "@id": "datmm:isReferencedBy",
+      "@type": "rdf:Property",
+      "rdfs:label": "isReferencedBy",
+      "rdfs:comment": "A related resource that references, cites, or otherwise points to the described resource.",
+      "schema:domainIncludes": [
+        {
+          "@id": "datmm:Collection"
+        },
+        {
+          "@id": "datmm:Dataset"
+        }
+      ],
+      "schema:rangeIncludes": {
+        "@id": "datmm:Documentation"
+      },
+      "owl:equivalentProperty": {
+        "@id": "http://purl.org/dc/terms/isReferencedBy"
+      }
+    },
+    {
+      "@id": "datmm:references",
+      "@type": "rdf:Property",
+      "rdfs:label": "references",
+      "rdfs:comment": "A related resource that is referenced, cited, or otherwise pointed to by the described resource.",
+      "schema:domainIncludes": {
+        "@id": "datmm:Documentation"
+      },
+      "schema:rangeIncludes": {
+        "@id": "datmm:Dataset"
+      },
+      "owl:equivalentProperty": {
+        "@id": "http://purl.org/dc/terms/references"
+      }
+    },
+    {
+      "@id": "datmm:subject",
+      "@type": "rdf:Property",
+      "rdfs:label": "subject",
+      "rdfs:comment": "A topic of the resource.",
+      "schema:domainIncludes": [
+        {
+          "@id": "datmm:Dataset"
+        },
+        {
+          "@id": "datmm:Collection"
+        },
+        {
+          "@id": "datmm:Repository"
+        }
+      ],
+      "schema:rangeIncludes": {
+        "@id": "datmm:Concept"
+      },
+      "owl:equivalentProperty": {
+        "@id": "http://purl.org/dc/terms/subject"
+      }
+    },
+    {
+      "@id": "datmm:hasPart",
+      "@type": "rdf:Property",
+      "rdfs:label": "hasPart",
+      "rdfs:comment": "A related resource that is included either physically or logically in the described resource.",
+      "schema:domainIncludes": [
+        {
+          "@id": "datmm:Collection"
+        },
+        {
+          "@id": "datmm:Dataset"
+        }
+      ],
+      "schema:rangeIncludes": [
+        {
+          "@id": "datmm:Collection"
+        },
+        {
+          "@id": "datmm:Dataset"
+        }
+      ],
+      "owl:equivalentProperty": {
+        "@id": "http://purl.org/dc/terms/hasPart"
+      }
+    },
+    {
+      "@id": "datmm:funding",
+      "@type": "rdf:Property",
+      "rdfs:label": "funding",
+      "rdfs:comment": "A Grant that directly or indirectly provide funding or sponsorship for this item.",
+      "schema:domainIncludes": {
+        "@id": "datmm:Dataset"
+      },
+      "schema:rangeIncludes": {
+        "@id": "datmm:Grant"
+      },
+      "owl:equivalentProperty": {
+        "@id": "http://schema.org/funding"
+      }
+    }
+  ]
+}

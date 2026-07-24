@@ -1,0 +1,760 @@
+{
+  "@context": {
+    "adms": "http://www.w3.org/ns/adms#",
+    "bf": "http://id.loc.gov/ontologies/bibframe/",
+    "datmm": "http://id.nlm.nih.gov/datmm/",
+    "dcmitype": "http://purl.org/dc/dcmitype/",
+    "dct": "http://purl.org/dc/terms/",
+    "foaf": "http://xmlns.com/foaf/0.1/",
+    "owl": "http://www.w3.org/2002/07/owl#",
+    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "schema": "http://schema.org/",
+    "skos": "http://www.w3.org/2004/02/skos/core#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#"
+  },
+  "@graph": [
+    {
+      "@id": "dct:references",
+      "@type": "owl:ObjectProperty",
+      "dct:identifier": "dct:references",
+      "dct:modified": {
+        "@language": "en",
+        "@value": "2026-04-23 Added"
+      },
+      "rdfs:domain": {
+        "@id": "datmm:Documentation"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "references"
+      },
+      "rdfs:range": {
+        "@id": "datmm:Dataset"
+      },
+      "skos:definition": {
+        "@language": "en",
+        "@value": "A related resource that is referenced, cited, or otherwise pointed to by the described resource."
+      }
+    },
+    {
+      "@id": "foaf:name",
+      "@type": "owl:DatatypeProperty",
+      "dct:identifier": "foaf:name",
+      "rdfs:domain": {
+        "@id": "foaf:Agent"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "name"
+      },
+      "skos:definition": {
+        "@language": "en",
+        "@value": "The foaf:name of something is a simple textual string."
+      }
+    },
+    {
+      "@id": "dct:isVersionOf",
+      "@type": "owl:ObjectProperty",
+      "dct:identifier": "dct:isVersionOf",
+      "rdfs:domain": [
+        {
+          "@id": "dcmitype:Collection"
+        },
+        {
+          "@id": "datmm:Dataset"
+        }
+      ],
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "isVersionOf"
+      },
+      "rdfs:range": [
+        {
+          "@id": "dcmitype:Collection"
+        },
+        {
+          "@id": "datmm:Dataset"
+        }
+      ],
+      "skos:definition": {
+        "@language": "en",
+        "@value": "A related resource of which the described resource is a version, edition, or adaptation."
+      }
+    },
+    {
+      "@id": "foaf:Agent",
+      "@type": "owl:Class",
+      "dct:identifier": "foaf:Agent",
+      "rdfs:label": "Agent",
+      "skos:definition": "An agent (eg. person, group, software or physical artifact); Things that do stuff"
+    },
+    {
+      "@id": "dct:title",
+      "@type": "owl:DatatypeProperty",
+      "dct:identifier": "dct:title",
+      "rdfs:domain": [
+        {
+          "@id": "datmm:Dataset"
+        },
+        {
+          "@id": "datmm:Documentation"
+        },
+        {
+          "@id": "datmm:Repository"
+        },
+        {
+          "@id": "dcmitype:Collection"
+        }
+      ],
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "title"
+      },
+      "skos:definition": {
+        "@language": "en",
+        "@value": "A name given to the resource."
+      }
+    },
+    {
+      "@id": "dct:hasPart",
+      "@type": "owl:ObjectProperty",
+      "dct:identifier": "dct:hasPart",
+      "dct:modified": {
+        "@language": "en",
+        "@value": "2026-04-23 Added Dataset to domain and range"
+      },
+      "rdfs:domain": [
+        {
+          "@id": "dcmitype:Collection"
+        },
+        {
+          "@id": "datmm:Dataset"
+        }
+      ],
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "hasPart"
+      },
+      "rdfs:range": [
+        {
+          "@id": "dcmitype:Collection"
+        },
+        {
+          "@id": "datmm:Dataset"
+        }
+      ],
+      "skos:definition": {
+        "@language": "en",
+        "@value": "A related resource that is included either physically or logically in the described resource."
+      }
+    },
+    {
+      "@id": "dct:relation",
+      "@type": "owl:ObjectProperty",
+      "dct:identifier": "dct:relation",
+      "rdfs:domain": {
+        "@id": "datmm:Dataset"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "relation"
+      },
+      "rdfs:range": {
+        "@id": "datmm:Dataset"
+      },
+      "skos:definition": {
+        "@language": "en",
+        "@value": "A related resource."
+      }
+    },
+    {
+      "@id": "bf:Contribution",
+      "@type": "owl:Class",
+      "dct:identifier": "bf:Contribution",
+      "rdfs:label": "Contribution",
+      "skos:definition": "Agent and role with respect to the resource being described"
+    },
+    {
+      "@id": "adms:status",
+      "@type": "owl:DatatypeProperty",
+      "dct:identifier": "adms:status",
+      "rdfs:domain": [
+        {
+          "@id": "datmm:Dataset"
+        },
+        {
+          "@id": "datmm:Collection"
+        }
+      ],
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "status"
+      },
+      "skos:definition": {
+        "@language": "en",
+        "@value": "The status of the Asset in the context of a particular workflow process."
+      }
+    },
+    {
+      "@id": "dct:rights",
+      "@type": "owl:DatatypeProperty",
+      "dct:identifier": "dct:rights",
+      "rdfs:domain": {
+        "@id": "datmm:Dataset"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "rights"
+      },
+      "skos:definition": {
+        "@language": "en",
+        "@value": "Information about rights held in and over the resource."
+      }
+    },
+    {
+      "@id": "dcmitype:Collection",
+      "@type": "owl:Class",
+      "dct:identifier": "dcmitype:Collection",
+      "rdfs:label": "Collection",
+      "skos:definition": "An aggregation of resources"
+    },
+    {
+      "@id": "dct:identifier",
+      "@type": "owl:DatatypeProperty",
+      "dct:identifier": "dct:identifier",
+      "rdfs:domain": [
+        {
+          "@id": "foaf:Agent"
+        },
+        {
+          "@id": "skos:Concept"
+        },
+        {
+          "@id": "datmm:Documentation"
+        },
+        {
+          "@id": "datmm:Repository"
+        },
+        {
+          "@id": "dcmitype:Collection"
+        },
+        {
+          "@id": "datmm:Dataset"
+        }
+      ],
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "identifier"
+      },
+      "skos:definition": {
+        "@language": "en",
+        "@value": "An unambiguous reference to the resource within a given context."
+      }
+    },
+    {
+      "@id": "datmm:Repository",
+      "@type": "owl:Class",
+      "dct:identifier": "datmm:Repository",
+      "rdfs:label": "Repository",
+      "skos:definition": "A network storage resource from which datasets are accessible"
+    },
+    {
+      "@id": "schema:name",
+      "@type": "owl:DatatypeProperty",
+      "dct:identifier": "schema:name",
+      "rdfs:domain": {
+        "@id": "schema:Grant"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "name"
+      },
+      "skos:definition": {
+        "@language": "en",
+        "@value": "The name of the item."
+      }
+    },
+    {
+      "@id": "_:Nf93218c5a9254dc0b17fdc6997727bda",
+      "@type": "owl:Ontology",
+      "dct:created": "2026-06-01",
+      "dct:creator": "http://id.loc.gov/vocabulary/organizations/dnlm",
+      "dct:hasVersion": "6.0.0",
+      "dct:modified": "2026-06-01",
+      "owl:versionInfo": "6.0.0",
+      "rdfs:comment": "In the DATMM scheme owl:versionInfo and dct:created always reflect the most recent full version X.0.0, while dct:hasVersion followed by dct:modified reference the most recent minor revision within that full version.",
+      "rdfs:label": "NLM DATaset Metadata Model",
+      "skos:definition": "DATMM is an RDF model created by the National Library of Medicine (NLM) for collecting data about biomedical datasets published in a multitiude of sites across the Web.  The intent is to use DATMM to facilitate finding and linking to those biomedical datasets from a single website provided by NLM."
+    },
+    {
+      "@id": "dct:source",
+      "@type": "owl:DatatypeProperty",
+      "dct:identifier": "dct:source",
+      "rdfs:domain": {
+        "@id": "skos:Concept"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "source"
+      },
+      "skos:definition": {
+        "@language": "en",
+        "@value": "A related resource from which the described resource is derived."
+      }
+    },
+    {
+      "@id": "bf:agent",
+      "@type": "owl:ObjectProperty",
+      "dct:identifier": "bf:agent",
+      "rdfs:domain": {
+        "@id": "bf:Contribution"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "agent"
+      },
+      "rdfs:range": {
+        "@id": "foaf:Agent"
+      },
+      "skos:definition": {
+        "@language": "en",
+        "@value": "Entity associated with a resource or element of description, such as the name of the entity responsible for the content or of the publication, printing, distribution, issue, release or production of a resource."
+      }
+    },
+    {
+      "@id": "schema:identifier",
+      "@type": "owl:DatatypeProperty",
+      "dct:identifier": "schema:identifier",
+      "rdfs:domain": {
+        "@id": "schema:Grant"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "identifier"
+      },
+      "skos:definition": {
+        "@language": "en",
+        "@value": "The identifier property represents any kind of identifier for any kind of Thing, such as ISBNs, GTIN codes, UUIDs etc. "
+      }
+    },
+    {
+      "@id": "schema:funding",
+      "@type": "owl:ObjectProperty",
+      "dct:identifier": "schema:funding",
+      "rdfs:domain": {
+        "@id": "datmm:Dataset"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "funding"
+      },
+      "rdfs:range": {
+        "@id": "schema:Grant"
+      },
+      "skos:definition": {
+        "@language": "en",
+        "@value": "A Grant that directly or indirectly provide funding or sponsorship for this item."
+      }
+    },
+    {
+      "@id": "rdfs:label",
+      "@type": "owl:DatatypeProperty",
+      "dct:identifier": "rdfs:label",
+      "dct:modified": {
+        "@language": "en",
+        "@value": "2024-04-04 adjusted definition to match RDF scheme"
+      },
+      "rdfs:domain": {
+        "@id": "skos:Concept"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "label"
+      },
+      "skos:definition": {
+        "@language": "en",
+        "@value": "A human-readable name for the subject."
+      }
+    },
+    {
+      "@id": "datmm:Dataset",
+      "@type": "owl:Class",
+      "dct:identifier": "datmm:Dataset",
+      "rdfs:label": "Dataset",
+      "skos:definition": "A discrete collection of data gathered for use in research"
+    },
+    {
+      "@id": "dct:issued",
+      "@type": "owl:DatatypeProperty",
+      "dct:identifier": "dct:issued",
+      "rdfs:domain": [
+        {
+          "@id": "dcmitype:Collection"
+        },
+        {
+          "@id": "datmm:Dataset"
+        }
+      ],
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "issued"
+      },
+      "skos:definition": {
+        "@language": "en",
+        "@value": "Date of formal issuance of the resource."
+      }
+    },
+    {
+      "@id": "dct:type",
+      "@type": "owl:DatatypeProperty",
+      "dct:identifier": "dct:type",
+      "dct:modified": {
+        "@language": "en",
+        "@value": "2026-06-01 Added to replace rdf:type"
+      },
+      "rdfs:domain": {
+        "@id": "datmm:Documentation"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "type"
+      },
+      "skos:definition": {
+        "@language": "en",
+        "@value": "The nature or genre of the resource."
+      }
+    },
+    {
+      "@id": "skos:inScheme",
+      "@type": "owl:DatatypeProperty",
+      "dct:identifier": "skos:inScheme",
+      "rdfs:domain": {
+        "@id": "skos:Concept"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "inScheme"
+      },
+      "skos:definition": {
+        "@language": "en",
+        "@value": "is in scheme"
+      }
+    },
+    {
+      "@id": "schema:funder",
+      "@type": "owl:ObjectProperty",
+      "dct:identifier": "schema:funder",
+      "rdfs:domain": {
+        "@id": "schema:Grant"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "funder"
+      },
+      "rdfs:range": {
+        "@id": "bf:Contribution"
+      },
+      "skos:definition": {
+        "@language": "en",
+        "@value": "A person or organization that supports (sponsors) something through some kind of financial contribution."
+      }
+    },
+    {
+      "@id": "bf:contribution",
+      "@type": "owl:ObjectProperty",
+      "dct:identifier": "bf:contribution",
+      "rdfs:domain": [
+        {
+          "@id": "datmm:Dataset"
+        },
+        {
+          "@id": "dcmitype:Collection"
+        }
+      ],
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "contribution"
+      },
+      "rdfs:range": {
+        "@id": "bf:Contribution"
+      },
+      "skos:definition": {
+        "@language": "en",
+        "@value": "Agent and its role in relation to the resource."
+      }
+    },
+    {
+      "@id": "foaf:homepage",
+      "@type": "owl:DatatypeProperty",
+      "dct:identifier": "foaf:homepage",
+      "rdfs:domain": [
+        {
+          "@id": "datmm:Documentation"
+        },
+        {
+          "@id": "datmm:Repository"
+        },
+        {
+          "@id": "dcmitype:Collection"
+        },
+        {
+          "@id": "datmm:Dataset"
+        }
+      ],
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "homepage"
+      },
+      "skos:definition": {
+        "@language": "en",
+        "@value": "A homepage for some thing."
+      }
+    },
+    {
+      "@id": "https://www.w3.org/TR/vocab-org/#org:memberOf",
+      "@type": "owl:DatatypeProperty",
+      "dct:identifier": "org:memberOf",
+      "rdfs:domain": {
+        "@id": "foaf:Agent"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "memberOf"
+      },
+      "skos:definition": {
+        "@language": "en",
+        "@value": "Indicates that an agent (person or other organization) is a member of the Organization with no indication of the nature of that membership or the role played."
+      }
+    },
+    {
+      "@id": "dct:bibliographicCitation",
+      "@type": "owl:DatatypeProperty",
+      "dct:identifier": "dct:bibliographicCitation",
+      "rdfs:domain": {
+        "@id": "datmm:Documentation"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "bibliographicCitation"
+      },
+      "skos:definition": {
+        "@language": "en",
+        "@value": "A bibliographic reference for the resource."
+      }
+    },
+    {
+      "@id": "schema:Grant",
+      "@type": "owl:Class",
+      "dct:identifier": "schema:Grant",
+      "dct:modified": {
+        "@language": "en",
+        "@value": "2024-12-18 Added"
+      },
+      "rdfs:label": "Grant",
+      "rdfs:subClassOf": {
+        "@id": "schema:Intangible"
+      },
+      "skos:definition": "A grant, typically financial or otherwise quantifiable, of resources."
+    },
+    {
+      "@id": "schema:url",
+      "@type": "owl:DatatypeProperty",
+      "dct:identifier": "schema:url",
+      "rdfs:domain": {
+        "@id": "schema:Grant"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "url"
+      },
+      "skos:definition": {
+        "@language": "en",
+        "@value": "URL of the item."
+      }
+    },
+    {
+      "@id": "dct:alternative",
+      "@type": "owl:DatatypeProperty",
+      "dct:identifier": "dct:alternative",
+      "rdfs:domain": [
+        {
+          "@id": "datmm:Repository"
+        },
+        {
+          "@id": "datmm:Dataset"
+        }
+      ],
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "alternative"
+      },
+      "skos:definition": {
+        "@language": "en",
+        "@value": "An alternative name for the resource."
+      }
+    },
+    {
+      "@id": "datmm:Documentation",
+      "@type": "owl:Class",
+      "dct:identifier": "datmm:Documentation",
+      "dct:modified": {
+        "@language": "en",
+        "@value": "2024-04-04 adjusted definition"
+      },
+      "rdfs:label": "Documentation",
+      "skos:definition": "Contextual documentation about the Dataset, e.g., articles, research study, grant application, clinical trial, research instruments (CDEs), et al."
+    },
+    {
+      "@id": "dct:language",
+      "@type": "owl:DatatypeProperty",
+      "dct:identifier": "dct:language",
+      "rdfs:domain": {
+        "@id": "datmm:Dataset"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "language"
+      },
+      "skos:definition": {
+        "@language": "en",
+        "@value": "A language of the resource."
+      }
+    },
+    {
+      "@id": "dct:subject",
+      "@type": "owl:ObjectProperty",
+      "dct:identifier": "dct:subject",
+      "rdfs:domain": [
+        {
+          "@id": "datmm:Dataset"
+        },
+        {
+          "@id": "dcmitype:Collection"
+        },
+        {
+          "@id": "datmm:Repository"
+        }
+      ],
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "subject"
+      },
+      "rdfs:range": {
+        "@id": "skos:Concept"
+      },
+      "skos:definition": {
+        "@language": "en",
+        "@value": "A topic of the resource."
+      }
+    },
+    {
+      "@id": "dct:isPartOf",
+      "@type": "owl:ObjectProperty",
+      "dct:identifier": "dct:isPartOf",
+      "dct:modified": {
+        "@language": "en",
+        "@value": "2026-04-23 Added Dataset to range"
+      },
+      "rdfs:domain": [
+        {
+          "@id": "dcmitype:Collection"
+        },
+        {
+          "@id": "datmm:Dataset"
+        }
+      ],
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "isPartOf"
+      },
+      "rdfs:range": [
+        {
+          "@id": "datmm:Repository"
+        },
+        {
+          "@id": "dcmitype:Collection"
+        },
+        {
+          "@id": "datmm:Dataset"
+        }
+      ],
+      "skos:definition": {
+        "@language": "en",
+        "@value": "A related resource in which the described resource is physically or logically included."
+      }
+    },
+    {
+      "@id": "dct:isReferencedBy",
+      "@type": "owl:ObjectProperty",
+      "dct:identifier": "dct:isReferencedBy",
+      "rdfs:domain": [
+        {
+          "@id": "dcmitype:Collection"
+        },
+        {
+          "@id": "datmm:Dataset"
+        }
+      ],
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "isReferencedBy"
+      },
+      "rdfs:range": {
+        "@id": "datmm:Documentation"
+      },
+      "skos:definition": {
+        "@language": "en",
+        "@value": "A related resource that references, cites, or otherwise points to the described resource."
+      }
+    },
+    {
+      "@id": "skos:Concept",
+      "@type": "owl:Class",
+      "dct:identifier": "skos:Concept",
+      "dct:modified": {
+        "@language": "en",
+        "@value": "2024-04-04 adjusted definition"
+      },
+      "rdfs:label": "Concept",
+      "skos:definition": "An idea or notion; a unit of thought"
+    },
+    {
+      "@id": "dct:description",
+      "@type": "owl:DatatypeProperty",
+      "dct:identifier": "dct:description",
+      "rdfs:domain": [
+        {
+          "@id": "datmm:Dataset"
+        },
+        {
+          "@id": "dcmitype:Collection"
+        }
+      ],
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "description"
+      },
+      "skos:definition": {
+        "@language": "en",
+        "@value": "An account of the resource."
+      }
+    },
+    {
+      "@id": "bf:role",
+      "@type": "owl:DatatypeProperty",
+      "dct:identifier": "bf:role",
+      "rdfs:domain": {
+        "@id": "bf:Contribution"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "role"
+      },
+      "skos:definition": {
+        "@language": "en",
+        "@value": "Function provided by a contributor, e.g., author, illustrator, etc."
+      }
+    }
+  ]
+}
