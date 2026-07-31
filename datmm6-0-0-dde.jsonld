@@ -1,6 +1,10 @@
 {
   "@context": {
+    "bf": "http://id.loc.gov/ontologies/bibframe/",
     "datmm": "http://id.nlm.nih.gov/datmm/",
+    "dcmitype": "http://purl.org/dc/dcmitype/",
+    "dct": "http://purl.org/dc/terms/",
+    "foaf": "http://xmlns.com/foaf/0.1/",
     "owl": "http://www.w3.org/2002/07/owl#",
     "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
     "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
@@ -12,22 +16,16 @@
       "@id": "datmm:Dataset",
       "@type": "rdfs:Class",
       "rdfs:label": "Dataset",
-      "rdfs:comment": "A discrete collection of data gathered for use in research",
-      "owl:equivalentClass": {
-        "@id": "http://id.nlm.nih.gov/datmm/Dataset"
-      }
+      "rdfs:comment": "A discrete collection of data gathered for use in research"
     },
     {
-      "@id": "datmm:Agent",
+      "@id": "foaf:Agent",
       "@type": "rdfs:Class",
       "rdfs:label": "Agent",
-      "rdfs:comment": "An agent (eg. person, group, software or physical artifact); Things that do stuff",
-      "owl:equivalentClass": {
-        "@id": "http://xmlns.com/foaf/0.1/Agent"
-      }
+      "rdfs:comment": "An agent (eg. person, group, software or physical artifact); Things that do stuff"
     },
     {
-      "@id": "datmm:Concept",
+      "@id": "skos:Concept",
       "@type": "rdfs:Class",
       "rdfs:label": "Concept",
       "rdfs:comment": "An idea or notion; a unit of thought",
@@ -36,64 +34,52 @@
       }
     },
     {
-      "@id": "datmm:Grant",
+      "@id": "schema:Grant",
       "@type": "rdfs:Class",
       "rdfs:label": "Grant",
       "rdfs:comment": "A grant, typically financial or otherwise quantifiable, of resources.",
-      "owl:equivalentClass": {
-        "@id": "http://schema.org/Grant"
-      },
       "rdfs:subClassOf": {
-        "@id": "http://schema.org/Intangible"
+        "@id": "schema:Intangible"
       }
     },
     {
-      "@id": "datmm:Contribution",
+      "@id": "bf:Contribution",
       "@type": "rdfs:Class",
       "rdfs:label": "Contribution",
-      "rdfs:comment": "Agent and role with respect to the resource being described",
-      "owl:equivalentClass": {
-        "@id": "http://id.loc.gov/ontologies/bibframe/Contribution"
-      }
+      "rdfs:comment": "Agent and role with respect to the resource being described"
     },
     {
-      "@id": "datmm:Collection",
+      "@id": "dcmitype:Collection",
       "@type": "rdfs:Class",
       "rdfs:label": "Collection",
-      "rdfs:comment": "An aggregation of resources",
-      "owl:equivalentClass": {
-        "@id": "http://purl.org/dc/dcmitype/Collection"
-      }
+      "rdfs:comment": "An aggregation of resources"
     },
     {
       "@id": "datmm:Repository",
       "@type": "rdfs:Class",
       "rdfs:label": "Repository",
-      "rdfs:comment": "A network storage resource from which datasets are accessible",
-      "owl:equivalentClass": {
-        "@id": "http://id.nlm.nih.gov/datmm/Repository"
-      }
+      "rdfs:comment": "A network storage resource from which datasets are accessible"
     },
     {
       "@id": "datmm:Documentation",
       "@type": "rdfs:Class",
       "rdfs:label": "Documentation",
-      "rdfs:comment": "Contextual documentation about the Dataset, e.g., articles, research study, grant application, clinical trial, research instruments (CDEs), et al.",
-      "owl:equivalentClass": {
-        "@id": "http://id.nlm.nih.gov/datmm/Documentation"
-      }
+      "rdfs:comment": "Contextual documentation about the Dataset, e.g., articles, research study, grant application, clinical trial, research instruments (CDEs), et al."
     },
     {
-      "@id": "datmm:dctIdentifier",
+      "@id": "schema:identifier",
       "@type": "rdf:Property",
-      "rdfs:label": "dctIdentifier",
-      "rdfs:comment": "An unambiguous reference to the resource within a given context.",
+      "rdfs:label": "identifier",
+      "rdfs:comment": "The identifier property represents any kind of identifier for any kind of Thing, such as ISBNs, GTIN codes, UUIDs etc. ",
       "schema:domainIncludes": [
         {
-          "@id": "datmm:Agent"
+          "@id": "schema:Grant"
         },
         {
-          "@id": "datmm:Concept"
+          "@id": "foaf:Agent"
+        },
+        {
+          "@id": "skos:Concept"
         },
         {
           "@id": "datmm:Documentation"
@@ -102,7 +88,7 @@
           "@id": "datmm:Repository"
         },
         {
-          "@id": "datmm:Collection"
+          "@id": "dcmitype:Collection"
         },
         {
           "@id": "datmm:Dataset"
@@ -112,11 +98,11 @@
         "@id": "schema:Text"
       },
       "owl:equivalentProperty": {
-        "@id": "http://purl.org/dc/terms/identifier"
+        "@id": "dct:identifier"
       }
     },
     {
-      "@id": "datmm:description",
+      "@id": "dct:description",
       "@type": "rdf:Property",
       "rdfs:label": "description",
       "rdfs:comment": "An account of the resource.",
@@ -125,33 +111,35 @@
           "@id": "datmm:Dataset"
         },
         {
-          "@id": "datmm:Collection"
+          "@id": "dcmitype:Collection"
+        }
+      ],
+      "schema:rangeIncludes": {
+        "@id": "schema:Text"
+      }
+    },
+    {
+      "@id": "schema:name",
+      "@type": "rdf:Property",
+      "rdfs:label": "name",
+      "rdfs:comment": "The name of the item.",
+      "schema:domainIncludes": [
+        {
+          "@id": "schema:Grant"
+        },
+        {
+          "@id": "foaf:Agent"
         }
       ],
       "schema:rangeIncludes": {
         "@id": "schema:Text"
       },
       "owl:equivalentProperty": {
-        "@id": "http://purl.org/dc/terms/description"
+        "@id": "foaf:name"
       }
     },
     {
-      "@id": "datmm:schemaName",
-      "@type": "rdf:Property",
-      "rdfs:label": "schemaName",
-      "rdfs:comment": "The name of the item.",
-      "schema:domainIncludes": {
-        "@id": "datmm:Grant"
-      },
-      "schema:rangeIncludes": {
-        "@id": "schema:Text"
-      },
-      "owl:equivalentProperty": {
-        "@id": "http://schema.org/name"
-      }
-    },
-    {
-      "@id": "datmm:title",
+      "@id": "dct:title",
       "@type": "rdf:Property",
       "rdfs:label": "title",
       "rdfs:comment": "A name given to the resource.",
@@ -166,33 +154,15 @@
           "@id": "datmm:Repository"
         },
         {
-          "@id": "datmm:Collection"
+          "@id": "dcmitype:Collection"
         }
       ],
       "schema:rangeIncludes": {
         "@id": "schema:Text"
-      },
-      "owl:equivalentProperty": {
-        "@id": "http://purl.org/dc/terms/title"
       }
     },
     {
-      "@id": "datmm:schemaIdentifier",
-      "@type": "rdf:Property",
-      "rdfs:label": "schemaIdentifier",
-      "rdfs:comment": "The identifier property represents any kind of identifier for any kind of Thing, such as ISBNs, GTIN codes, UUIDs etc. ",
-      "schema:domainIncludes": {
-        "@id": "datmm:Grant"
-      },
-      "schema:rangeIncludes": {
-        "@id": "schema:Text"
-      },
-      "owl:equivalentProperty": {
-        "@id": "http://schema.org/identifier"
-      }
-    },
-    {
-      "@id": "datmm:type",
+      "@id": "dct:type",
       "@type": "rdf:Property",
       "rdfs:label": "type",
       "rdfs:comment": "The nature or genre of the resource.",
@@ -201,13 +171,10 @@
       },
       "schema:rangeIncludes": {
         "@id": "schema:Text"
-      },
-      "owl:equivalentProperty": {
-        "@id": "http://purl.org/dc/terms/type"
       }
     },
     {
-      "@id": "datmm:language",
+      "@id": "dct:language",
       "@type": "rdf:Property",
       "rdfs:label": "language",
       "rdfs:comment": "A language of the resource.",
@@ -216,13 +183,10 @@
       },
       "schema:rangeIncludes": {
         "@id": "schema:Text"
-      },
-      "owl:equivalentProperty": {
-        "@id": "http://purl.org/dc/terms/language"
       }
     },
     {
-      "@id": "datmm:homepage",
+      "@id": "foaf:homepage",
       "@type": "rdf:Property",
       "rdfs:label": "homepage",
       "rdfs:comment": "A homepage for some thing.",
@@ -234,7 +198,7 @@
           "@id": "datmm:Repository"
         },
         {
-          "@id": "datmm:Collection"
+          "@id": "dcmitype:Collection"
         },
         {
           "@id": "datmm:Dataset"
@@ -242,34 +206,28 @@
       ],
       "schema:rangeIncludes": {
         "@id": "schema:URL"
-      },
-      "owl:equivalentProperty": {
-        "@id": "http://xmlns.com/foaf/0.1/homepage"
       }
     },
     {
-      "@id": "datmm:label",
+      "@id": "rdfs:label",
       "@type": "rdf:Property",
       "rdfs:label": "label",
       "rdfs:comment": "A human-readable name for the subject.",
       "schema:domainIncludes": {
-        "@id": "datmm:Concept"
+        "@id": "skos:Concept"
       },
       "schema:rangeIncludes": {
         "@id": "schema:Text"
-      },
-      "owl:equivalentProperty": {
-        "@id": "http://www.w3.org/2000/01/rdf-schema#label"
       }
     },
     {
-      "@id": "datmm:issued",
+      "@id": "dct:issued",
       "@type": "rdf:Property",
       "rdfs:label": "issued",
       "rdfs:comment": "Date of formal issuance of the resource.",
       "schema:domainIncludes": [
         {
-          "@id": "datmm:Collection"
+          "@id": "dcmitype:Collection"
         },
         {
           "@id": "datmm:Dataset"
@@ -277,13 +235,10 @@
       ],
       "schema:rangeIncludes": {
         "@id": "schema:Date"
-      },
-      "owl:equivalentProperty": {
-        "@id": "http://purl.org/dc/terms/issued"
       }
     },
     {
-      "@id": "datmm:alternative",
+      "@id": "dct:alternative",
       "@type": "rdf:Property",
       "rdfs:label": "alternative",
       "rdfs:comment": "An alternative name for the resource.",
@@ -297,43 +252,22 @@
       ],
       "schema:rangeIncludes": {
         "@id": "schema:Text"
-      },
-      "owl:equivalentProperty": {
-        "@id": "http://purl.org/dc/terms/alternative"
       }
     },
     {
-      "@id": "datmm:foafName",
-      "@type": "rdf:Property",
-      "rdfs:label": "foafName",
-      "rdfs:comment": "The foaf:name of something is a simple textual string.",
-      "schema:domainIncludes": {
-        "@id": "datmm:Agent"
-      },
-      "schema:rangeIncludes": {
-        "@id": "schema:Text"
-      },
-      "owl:equivalentProperty": {
-        "@id": "http://xmlns.com/foaf/0.1/name"
-      }
-    },
-    {
-      "@id": "datmm:role",
+      "@id": "bf:role",
       "@type": "rdf:Property",
       "rdfs:label": "role",
       "rdfs:comment": "Function provided by a contributor, e.g., author, illustrator, etc.",
       "schema:domainIncludes": {
-        "@id": "datmm:Contribution"
+        "@id": "bf:Contribution"
       },
       "schema:rangeIncludes": {
         "@id": "schema:Text"
-      },
-      "owl:equivalentProperty": {
-        "@id": "http://id.loc.gov/ontologies/bibframe/role"
       }
     },
     {
-      "@id": "datmm:bibliographicCitation",
+      "@id": "dct:bibliographicCitation",
       "@type": "rdf:Property",
       "rdfs:label": "bibliographicCitation",
       "rdfs:comment": "A bibliographic reference for the resource.",
@@ -342,13 +276,10 @@
       },
       "schema:rangeIncludes": {
         "@id": "schema:Text"
-      },
-      "owl:equivalentProperty": {
-        "@id": "http://purl.org/dc/terms/bibliographicCitation"
       }
     },
     {
-      "@id": "datmm:rights",
+      "@id": "dct:rights",
       "@type": "rdf:Property",
       "rdfs:label": "rights",
       "rdfs:comment": "Information about rights held in and over the resource.",
@@ -357,18 +288,15 @@
       },
       "schema:rangeIncludes": {
         "@id": "schema:Text"
-      },
-      "owl:equivalentProperty": {
-        "@id": "http://purl.org/dc/terms/rights"
       }
     },
     {
-      "@id": "datmm:inScheme",
+      "@id": "skos:inScheme",
       "@type": "rdf:Property",
       "rdfs:label": "inScheme",
       "rdfs:comment": "is in scheme",
       "schema:domainIncludes": {
-        "@id": "datmm:Concept"
+        "@id": "skos:Concept"
       },
       "schema:rangeIncludes": {
         "@id": "schema:Text"
@@ -378,37 +306,31 @@
       }
     },
     {
-      "@id": "datmm:url",
+      "@id": "schema:url",
       "@type": "rdf:Property",
       "rdfs:label": "url",
       "rdfs:comment": "URL of the item.",
       "schema:domainIncludes": {
-        "@id": "datmm:Grant"
+        "@id": "schema:Grant"
       },
       "schema:rangeIncludes": {
         "@id": "schema:URL"
-      },
-      "owl:equivalentProperty": {
-        "@id": "http://schema.org/url"
       }
     },
     {
-      "@id": "datmm:source",
+      "@id": "dct:source",
       "@type": "rdf:Property",
       "rdfs:label": "source",
       "rdfs:comment": "A related resource from which the described resource is derived.",
       "schema:domainIncludes": {
-        "@id": "datmm:Concept"
+        "@id": "skos:Concept"
       },
       "schema:rangeIncludes": {
         "@id": "schema:Text"
-      },
-      "owl:equivalentProperty": {
-        "@id": "http://purl.org/dc/terms/source"
       }
     },
     {
-      "@id": "datmm:status",
+      "@id": "adms:status",
       "@type": "rdf:Property",
       "rdfs:label": "status",
       "rdfs:comment": "The status of the Asset in the context of a particular workflow process.",
@@ -417,7 +339,7 @@
           "@id": "datmm:Dataset"
         },
         {
-          "@id": "datmm:Collection"
+          "@id": "dcmitype:Collection"
         }
       ],
       "schema:rangeIncludes": {
@@ -428,22 +350,22 @@
       }
     },
     {
-      "@id": "datmm:memberOf",
+      "@id": "org:memberOf",
       "@type": "rdf:Property",
       "rdfs:label": "memberOf",
       "rdfs:comment": "Indicates that an agent (person or other organization) is a member of the Organization with no indication of the nature of that membership or the role played.",
       "schema:domainIncludes": {
-        "@id": "datmm:Agent"
+        "@id": "foaf:Agent"
       },
       "schema:rangeIncludes": {
         "@id": "schema:Text"
       },
       "owl:equivalentProperty": {
-        "@id": "https://www.w3.org/TR/vocab-org/#org:memberOf"
+        "@id": "http://www.w3.org/ns/org#memberOf"
       }
     },
     {
-      "@id": "datmm:relation",
+      "@id": "dct:relation",
       "@type": "rdf:Property",
       "rdfs:label": "relation",
       "rdfs:comment": "A related resource.",
@@ -452,19 +374,16 @@
       },
       "schema:rangeIncludes": {
         "@id": "datmm:Dataset"
-      },
-      "owl:equivalentProperty": {
-        "@id": "http://purl.org/dc/terms/relation"
       }
     },
     {
-      "@id": "datmm:isVersionOf",
+      "@id": "dct:isVersionOf",
       "@type": "rdf:Property",
       "rdfs:label": "isVersionOf",
       "rdfs:comment": "A related resource of which the described resource is a version, edition, or adaptation.",
       "schema:domainIncludes": [
         {
-          "@id": "datmm:Collection"
+          "@id": "dcmitype:Collection"
         },
         {
           "@id": "datmm:Dataset"
@@ -472,33 +391,27 @@
       ],
       "schema:rangeIncludes": [
         {
-          "@id": "datmm:Collection"
+          "@id": "dcmitype:Collection"
         },
         {
           "@id": "datmm:Dataset"
         }
-      ],
-      "owl:equivalentProperty": {
-        "@id": "http://purl.org/dc/terms/isVersionOf"
-      }
+      ]
     },
     {
-      "@id": "datmm:agent",
+      "@id": "bf:agent",
       "@type": "rdf:Property",
       "rdfs:label": "agent",
       "rdfs:comment": "Entity associated with a resource or element of description, such as the name of the entity responsible for the content or of the publication, printing, distribution, issue, release or production of a resource.",
       "schema:domainIncludes": {
-        "@id": "datmm:Contribution"
+        "@id": "bf:Contribution"
       },
       "schema:rangeIncludes": {
-        "@id": "datmm:Agent"
-      },
-      "owl:equivalentProperty": {
-        "@id": "http://id.loc.gov/ontologies/bibframe/agent"
+        "@id": "foaf:Agent"
       }
     },
     {
-      "@id": "datmm:contribution",
+      "@id": "bf:contribution",
       "@type": "rdf:Property",
       "rdfs:label": "contribution",
       "rdfs:comment": "Agent and its role in relation to the resource.",
@@ -507,24 +420,21 @@
           "@id": "datmm:Dataset"
         },
         {
-          "@id": "datmm:Collection"
+          "@id": "dcmitype:Collection"
         }
       ],
       "schema:rangeIncludes": {
-        "@id": "datmm:Contribution"
-      },
-      "owl:equivalentProperty": {
-        "@id": "http://id.loc.gov/ontologies/bibframe/contribution"
+        "@id": "bf:Contribution"
       }
     },
     {
-      "@id": "datmm:isPartOf",
+      "@id": "dct:isPartOf",
       "@type": "rdf:Property",
       "rdfs:label": "isPartOf",
       "rdfs:comment": "A related resource in which the described resource is physically or logically included.",
       "schema:domainIncludes": [
         {
-          "@id": "datmm:Collection"
+          "@id": "dcmitype:Collection"
         },
         {
           "@id": "datmm:Dataset"
@@ -535,39 +445,33 @@
           "@id": "datmm:Repository"
         },
         {
-          "@id": "datmm:Collection"
+          "@id": "dcmitype:Collection"
         },
         {
           "@id": "datmm:Dataset"
         }
-      ],
-      "owl:equivalentProperty": {
-        "@id": "http://purl.org/dc/terms/isPartOf"
-      }
+      ]
     },
     {
-      "@id": "datmm:funder",
+      "@id": "schema:funder",
       "@type": "rdf:Property",
       "rdfs:label": "funder",
       "rdfs:comment": "A person or organization that supports (sponsors) something through some kind of financial contribution.",
       "schema:domainIncludes": {
-        "@id": "datmm:Grant"
+        "@id": "schema:Grant"
       },
       "schema:rangeIncludes": {
-        "@id": "datmm:Contribution"
-      },
-      "owl:equivalentProperty": {
-        "@id": "http://schema.org/funder"
+        "@id": "bf:Contribution"
       }
     },
     {
-      "@id": "datmm:isReferencedBy",
+      "@id": "dct:isReferencedBy",
       "@type": "rdf:Property",
       "rdfs:label": "isReferencedBy",
       "rdfs:comment": "A related resource that references, cites, or otherwise points to the described resource.",
       "schema:domainIncludes": [
         {
-          "@id": "datmm:Collection"
+          "@id": "dcmitype:Collection"
         },
         {
           "@id": "datmm:Dataset"
@@ -575,13 +479,10 @@
       ],
       "schema:rangeIncludes": {
         "@id": "datmm:Documentation"
-      },
-      "owl:equivalentProperty": {
-        "@id": "http://purl.org/dc/terms/isReferencedBy"
       }
     },
     {
-      "@id": "datmm:references",
+      "@id": "dct:references",
       "@type": "rdf:Property",
       "rdfs:label": "references",
       "rdfs:comment": "A related resource that is referenced, cited, or otherwise pointed to by the described resource.",
@@ -590,13 +491,10 @@
       },
       "schema:rangeIncludes": {
         "@id": "datmm:Dataset"
-      },
-      "owl:equivalentProperty": {
-        "@id": "http://purl.org/dc/terms/references"
       }
     },
     {
-      "@id": "datmm:subject",
+      "@id": "dct:subject",
       "@type": "rdf:Property",
       "rdfs:label": "subject",
       "rdfs:comment": "A topic of the resource.",
@@ -605,27 +503,24 @@
           "@id": "datmm:Dataset"
         },
         {
-          "@id": "datmm:Collection"
+          "@id": "dcmitype:Collection"
         },
         {
           "@id": "datmm:Repository"
         }
       ],
       "schema:rangeIncludes": {
-        "@id": "datmm:Concept"
-      },
-      "owl:equivalentProperty": {
-        "@id": "http://purl.org/dc/terms/subject"
+        "@id": "skos:Concept"
       }
     },
     {
-      "@id": "datmm:hasPart",
+      "@id": "dct:hasPart",
       "@type": "rdf:Property",
       "rdfs:label": "hasPart",
       "rdfs:comment": "A related resource that is included either physically or logically in the described resource.",
       "schema:domainIncludes": [
         {
-          "@id": "datmm:Collection"
+          "@id": "dcmitype:Collection"
         },
         {
           "@id": "datmm:Dataset"
@@ -633,18 +528,15 @@
       ],
       "schema:rangeIncludes": [
         {
-          "@id": "datmm:Collection"
+          "@id": "dcmitype:Collection"
         },
         {
           "@id": "datmm:Dataset"
         }
-      ],
-      "owl:equivalentProperty": {
-        "@id": "http://purl.org/dc/terms/hasPart"
-      }
+      ]
     },
     {
-      "@id": "datmm:funding",
+      "@id": "schema:funding",
       "@type": "rdf:Property",
       "rdfs:label": "funding",
       "rdfs:comment": "A Grant that directly or indirectly provide funding or sponsorship for this item.",
@@ -652,10 +544,7 @@
         "@id": "datmm:Dataset"
       },
       "schema:rangeIncludes": {
-        "@id": "datmm:Grant"
-      },
-      "owl:equivalentProperty": {
-        "@id": "http://schema.org/funding"
+        "@id": "schema:Grant"
       }
     }
   ]
